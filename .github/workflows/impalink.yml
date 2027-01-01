@@ -1,0 +1,16 @@
+# 13 made-up programs: under the free limit of 25, so no key is needed.
+name: Impalink, SAS impact analysis
+on:
+  pull_request:
+    paths: ["**/*.sas", "**/*.inc", ".github/workflows/impalink.yml"]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  impact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: k-dalli/impalink@v1
